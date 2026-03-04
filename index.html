@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGMA — Strategic Insight on Geopolitics and Military Affairs</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#0d2244;--navy2:#1a3560;--navy3:#2a4a7f;
+  --gold:#c8960c;--gold2:#e6b020;--gold-light:#fdf3dc;--gold-border:#e6c86a;
+  --red:#c0392b;--red-light:#fdf0ef;
+  --green:#1a7a4a;--green-light:#edfaf3;
+  --blue:#1a5fa8;--blue-light:#edf4fd;
+  --orange:#d35400;--orange-light:#fef5ee;
+  --bg:#f0f3f8;--bg2:#ffffff;--bg3:#eef1f6;
+  --text:#1a2332;--text2:#3d526b;--text3:#7a8fa8;
+  --border:#dce3ed;--border2:#c8d3e3;
+  --shadow:0 1px 3px rgba(13,34,68,.08),0 4px 12px rgba(13,34,68,.06);
+  --shadow2:0 2px 8px rgba(13,34,68,.14);
+  --radius:10px;
+  --font:'Poppins',sans-serif;
+  --mono:'Fira Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.6;min-height:100vh;}
+
+/* SCROLL */
+.scroll-bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:999;}
+.scroll-progress{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0%;transition:width .1s linear;}
+
+/* HEADER */
+.header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(0,0,0,.18);}
+.header-top{display:flex;align-items:center;justify-content:space-between;padding:0 1.75rem;height:62px;border-bottom:1px solid rgba(255,255,255,.08);}
+.brand{display:flex;align-items:center;gap:.9rem;}
+.kemhan-logo{width:42px;height:42px;flex-shrink:0;}
+.brand-div{width:1px;height:34px;background:rgba(255,255,255,.18);}
+.brand-main{font-size:1.1rem;font-weight:800;letter-spacing:.05em;line-height:1.1;}
+.brand-main em{color:var(--gold2);font-style:normal;}
+.brand-sub{font-size:.57rem;color:rgba(255,255,255,.45);letter-spacing:.14em;text-transform:uppercase;font-family:var(--mono);}
+.header-nav{display:flex;align-items:center;gap:.25rem;}
+.nav-link{font-size:.75rem;font-weight:500;color:rgba(255,255,255,.6);cursor:pointer;padding:.35rem .75rem;border-radius:5px;border-bottom:2px solid transparent;transition:all .2s;letter-spacing:.01em;}
+.nav-link:hover,.nav-link.active{color:#fff;background:rgba(255,255,255,.07);}
+.nav-link.active{border-bottom-color:var(--gold2);}
+.header-right{display:flex;align-items:center;gap:.85rem;}
+.mode-pill{display:flex;align-items:center;gap:.35rem;font-family:var(--mono);font-size:.58rem;font-weight:700;letter-spacing:.12em;padding:3px 10px;border-radius:20px;text-transform:uppercase;}
+.mode-pill.viewer{background:rgba(255,255,255,.08);color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.1);}
+.mode-pill.editor{background:var(--gold);color:var(--navy);border:1px solid var(--gold2);}
+.mdot{width:5px;height:5px;border-radius:50%;background:currentColor;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+.dt-display{font-family:var(--mono);font-size:.6rem;color:rgba(255,255,255,.38);letter-spacing:.05em;}
+
+/* RIBBON */
+.ribbon{background:var(--navy2);padding:0 1.75rem;display:flex;align-items:center;justify-content:space-between;height:34px;border-top:1px solid rgba(255,255,255,.05);}
+.ribbon-left{display:flex;align-items:center;gap:1.5rem;}
+.ribbon-item{font-size:.62rem;color:rgba(255,255,255,.45);font-family:var(--mono);letter-spacing:.06em;display:flex;align-items:center;gap:.4rem;}
+.ribbon-item strong{color:rgba(255,255,255,.75);font-weight:500;}
+.rbadge{font-size:.52rem;font-weight:700;padding:1px 6px;border-radius:3px;letter-spacing:.1em;text-transform:uppercase;}
+.rb-int{background:rgba(200,150,12,.18);color:var(--gold2);border:1px solid rgba(200,150,12,.28);}
+.rb-live{background:rgba(26,122,74,.2);color:#4ecf8a;border:1px solid rgba(26,122,74,.3);}
+.switch-btn{font-size:.62rem;font-weight:600;color:var(--gold2);cursor:pointer;padding:2px 10px;border:1px solid rgba(200,150,12,.28);border-radius:4px;transition:all .2s;background:rgba(200,150,12,.07);font-family:var(--mono);letter-spacing:.05em;white-space:nowrap;}
+.switch-btn:hover{background:rgba(200,150,12,.15);}
+
+/* VIEWER NOTICE */
+.viewer-notice{display:none;background:#e8f0fe;border-bottom:1px solid #c5d5f5;padding:.55rem 1.75rem;font-size:.72rem;color:var(--navy2);align-items:center;gap:.6rem;}
+.viewer-notice.show{display:flex;}
+
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:210px 1fr;min-height:calc(100vh - 96px);}
+
+/* SIDEBAR */
+.sidebar{background:var(--bg2);border-right:1px solid var(--border);padding:1.1rem 0;position:sticky;top:96px;height:calc(100vh - 96px);overflow-y:auto;display:flex;flex-direction:column;}
+.sb-label{font-size:.58rem;font-weight:700;color:var(--text3);letter-spacing:.18em;text-transform:uppercase;padding:.7rem 1.2rem .25rem;font-family:var(--mono);}
+.sb-item{display:flex;align-items:center;gap:.6rem;padding:.5rem 1.2rem;font-size:.78rem;font-weight:500;color:var(--text2);cursor:pointer;transition:all .15s;border-left:3px solid transparent;}
+.sb-item:hover{background:var(--bg3);color:var(--navy);}
+.sb-item.active{background:#edf3ff;color:var(--navy);border-left-color:var(--navy);font-weight:600;}
+.sb-icon{width:20px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.72rem;flex-shrink:0;}
+.si-n{background:#edf3ff;color:var(--navy);}
+.si-g{background:var(--gold-light);color:var(--gold);}
+.si-r{background:var(--red-light);color:var(--red);}
+.si-gr{background:var(--green-light);color:var(--green);}
+.sb-count{margin-left:auto;background:var(--bg3);color:var(--text3);font-family:var(--mono);font-size:.58rem;font-weight:700;padding:1px 6px;border-radius:8px;}
+.sb-item.active .sb-count{background:var(--navy);color:#fff;}
+.sb-footer{margin-top:auto;padding:.9rem 1.2rem;border-top:1px solid var(--border);}
+.user-card{display:flex;align-items:center;gap:.65rem;padding:.55rem .7rem;background:var(--bg3);border-radius:8px;border:1px solid var(--border);}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;flex-shrink:0;}
+.u-name{font-size:.72rem;font-weight:600;color:var(--text);}
+.u-role{font-size:.57rem;color:var(--text3);font-family:var(--mono);letter-spacing:.04em;}
+
+/* MAIN */
+.main{padding:1.6rem 1.75rem;max-width:1080px;display:flex;flex-direction:column;gap:1.4rem;}
+
+/* PAGE HEADER */
+.pg-bc{font-size:.62rem;color:var(--text3);font-family:var(--mono);letter-spacing:.05em;margin-bottom:.3rem;}
+.pg-bc span{color:var(--navy);font-weight:600;}
+.pg-title{font-size:1.45rem;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.2;}
+.pg-title em{font-style:normal;color:var(--gold);}
+.pg-desc{font-size:.75rem;color:var(--text3);margin-top:.25rem;}
+.ph-actions{display:flex;align-items:center;gap:.6rem;flex-shrink:0;}
+
+/* BUTTON */
+.btn{display:inline-flex;align-items:center;gap:.35rem;font-family:var(--font);font-size:.72rem;font-weight:600;padding:.45rem 1rem;border-radius:6px;cursor:pointer;transition:all .2s;border:none;letter-spacing:.01em;}
+.btn-primary{background:var(--navy);color:#fff;}
+.btn-primary:hover{background:var(--navy2);box-shadow:var(--shadow2);}
+.btn-gold{background:var(--gold);color:#fff;}
+.btn-gold:hover{background:#b8870b;}
+.btn-outline{background:#fff;color:var(--navy);border:1.5px solid var(--border2);}
+.btn-outline:hover{border-color:var(--navy);background:var(--bg3);}
+.btn-sm{font-size:.68rem;padding:.35rem .8rem;}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.1rem;box-shadow:var(--shadow);display:flex;align-items:flex-start;gap:.85rem;transition:box-shadow .2s,transform .2s;animation:fadeUp .4s ease both;}
+.stat-card:hover{box-shadow:var(--shadow2);transform:translateY(-1px);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.stat-card:nth-child(1){animation-delay:.05s;}
+.stat-card:nth-child(2){animation-delay:.1s;}
+.stat-card:nth-child(3){animation-delay:.15s;}
+.stat-card:nth-child(4){animation-delay:.2s;}
+.s-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;}
+.s-label{font-size:.62rem;font-weight:600;color:var(--text3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.2rem;}
+.s-value{font-size:1.65rem;font-weight:800;line-height:1;margin-bottom:.2rem;}
+.s-note{font-size:.62rem;color:var(--text3);}
+.s-note .up{color:var(--red);}.s-note .ok{color:var(--green);}
+
+/* CONTENT GRID */
+.content-grid{display:grid;grid-template-columns:1fr 305px;gap:1.3rem;align-items:start;}
+
+/* CARD */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;animation:fadeUp .4s ease both;}
+.card-hd{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.2rem;border-bottom:1px solid var(--border);}
+.card-ttl{font-size:.78rem;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:.45rem;}
+.c-ico{width:22px;height:22px;border-radius:5px;background:#edf3ff;color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:.68rem;}
+.card-act{font-size:.7rem;font-weight:600;color:var(--navy2);cursor:pointer;transition:color .2s;}
+.card-act:hover{color:var(--gold);}
+
+/* EDITION BANNER */
+.ed-banner{padding:1.2rem 1.3rem;background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;display:flex;align-items:center;gap:1.1rem;position:relative;overflow:hidden;}
+.ed-banner::before{content:'';position:absolute;right:-20px;top:-20px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.04);}
+.ed-num{font-family:var(--mono);font-size:1.9rem;font-weight:700;color:var(--gold2);line-height:1;flex-shrink:0;}
+.ed-tag{display:inline-block;font-family:var(--mono);font-size:.52rem;font-weight:700;letter-spacing:.14em;background:rgba(200,150,12,.18);border:1px solid rgba(200,150,12,.3);color:var(--gold2);padding:2px 8px;border-radius:3px;text-transform:uppercase;margin-bottom:.35rem;}
+.ed-title{font-size:.9rem;font-weight:700;line-height:1.4;margin-bottom:.25rem;}
+.ed-meta{font-size:.62rem;color:rgba(255,255,255,.45);font-family:var(--mono);}
+.ed-actions{display:flex;flex-direction:column;gap:.4rem;flex-shrink:0;}
+
+/* EDITOR TOOLBAR */
+.ed-toolbar{display:none;align-items:center;gap:.5rem;padding:.6rem 1.2rem;background:#fffdf0;border-bottom:1px solid #f0e8b0;}
+.ed-toolbar.show{display:flex;}
+.ed-tb-label{font-size:.6rem;font-weight:700;color:var(--gold);font-family:var(--mono);letter-spacing:.1em;margin-right:.35rem;}
+
+/* TABS */
+.tabs-row{display:flex;border-bottom:1px solid var(--border);padding:0 1.2rem;}
+.tab{font-size:.7rem;font-weight:600;color:var(--text3);padding:.6rem .9rem;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;margin-bottom:-1px;letter-spacing:.02em;}
+.tab:hover{color:var(--navy);}
+.tab.active{color:var(--navy);border-bottom-color:var(--navy);}
+
+/* HIGHLIGHTS */
+.hl-item{display:flex;gap:.9rem;padding:1rem 1.2rem;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;align-items:flex-start;}
+.hl-item:last-child{border-bottom:none;}
+.hl-item:hover{background:var(--bg3);}
+.hl-num{font-family:var(--mono);font-size:.68rem;font-weight:700;color:var(--navy3);width:20px;flex-shrink:0;padding-top:2px;}
+.hl-body{flex:1;min-width:0;}
+.hl-meta{display:flex;align-items:center;gap:.45rem;margin-bottom:.28rem;flex-wrap:wrap;}
+.hl-region{font-size:.58rem;font-weight:600;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;font-family:var(--mono);}
+.rpip{width:5px;height:5px;border-radius:50%;flex-shrink:0;}
+.hl-title{font-size:.82rem;font-weight:700;color:var(--navy);line-height:1.4;margin-bottom:.3rem;}
+.hl-desc{font-size:.73rem;color:var(--text2);line-height:1.65;margin-bottom:.55rem;}
+.hl-impl{background:var(--gold-light);border:1px solid var(--gold-border);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;padding:.45rem .7rem;font-size:.68rem;color:#7a5a00;line-height:1.55;}
+.hl-impl strong{font-family:var(--mono);font-size:.56rem;letter-spacing:.1em;display:block;margin-bottom:.18rem;color:var(--gold);}
+.tbadge{font-family:var(--mono);font-size:.53rem;font-weight:700;letter-spacing:.1em;padding:2px 7px;border-radius:4px;flex-shrink:0;align-self:flex-start;margin-top:2px;}
+.tb-h{background:var(--red-light);color:var(--red);border:1px solid rgba(192,57,43,.2);}
+.tb-m{background:var(--orange-light);color:var(--orange);border:1px solid rgba(211,84,0,.2);}
+.tb-w{background:var(--blue-light);color:var(--blue);border:1px solid rgba(26,95,168,.2);}
+.tb-s{background:var(--green-light);color:var(--green);border:1px solid rgba(26,122,74,.2);}
+
+/* IMPL GRID */
+.impl-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;padding:1rem 1.2rem;}
+.impl-card{padding:.85rem .95rem;border-radius:8px;border:1px solid var(--border);border-top:3px solid;cursor:pointer;transition:box-shadow .2s,transform .15s;background:#fff;}
+.impl-card:hover{box-shadow:var(--shadow2);transform:translateY(-1px);}
+.impl-card.def{border-top-color:var(--red);}
+.impl-card.dip{border-top-color:var(--blue);}
+.impl-card.non{border-top-color:var(--green);}
+.impl-card.str{border-top-color:var(--gold);}
+.i-label{font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-family:var(--mono);margin-bottom:.35rem;}
+.impl-card.def .i-label{color:var(--red);}
+.impl-card.dip .i-label{color:var(--blue);}
+.impl-card.non .i-label{color:var(--green);}
+.impl-card.str .i-label{color:var(--gold);}
+.i-text{font-size:.71rem;color:var(--text2);line-height:1.6;}
+
+/* RIGHT COL */
+.right-col{display:flex;flex-direction:column;gap:1.1rem;}
+
+/* REGION */
+.rg-item{display:flex;align-items:center;gap:.7rem;padding:.65rem 1.2rem;cursor:pointer;transition:background .15s;border-bottom:1px solid var(--border);}
+.rg-item:last-child{border-bottom:none;}
+.rg-item:hover{background:var(--bg3);}
+.rg-flag{font-size:.95rem;width:24px;text-align:center;flex-shrink:0;}
+.rg-name{font-size:.76rem;font-weight:600;color:var(--navy);}
+.rg-sub{font-size:.6rem;color:var(--text3);margin-top:1px;}
+.rdot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.rd-h{background:var(--red);box-shadow:0 0 0 3px rgba(192,57,43,.15);}
+.rd-m{background:var(--orange);box-shadow:0 0 0 3px rgba(211,84,0,.12);}
+.rd-w{background:var(--blue);box-shadow:0 0 0 3px rgba(26,95,168,.12);}
+.rd-s{background:var(--green);box-shadow:0 0 0 3px rgba(26,122,74,.12);}
+.legend-row{padding:.45rem 1rem;display:flex;align-items:center;gap:.9rem;font-size:.6rem;color:var(--text3);border-top:1px solid var(--border);flex-wrap:wrap;}
+.lp{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:3px;}
+
+/* ARCHIVE */
+.arc-item{display:flex;align-items:center;gap:.7rem;padding:.75rem 1.2rem;cursor:pointer;transition:background .15s;border-bottom:1px solid var(--border);}
+.arc-item:last-child{border-bottom:none;}
+.arc-item:hover{background:var(--bg3);}
+.arc-num{font-family:var(--mono);font-size:.62rem;font-weight:700;color:var(--navy);background:#edf3ff;padding:3px 7px;border-radius:4px;flex-shrink:0;}
+.arc-ttl{font-size:.73rem;font-weight:600;color:var(--navy);line-height:1.4;}
+.arc-meta{font-size:.6rem;color:var(--text3);font-family:var(--mono);margin-top:2px;}
+.arc-arr{font-size:.68rem;color:var(--text3);}
+
+/* SCHEDULE */
+.sc-item{display:flex;align-items:center;gap:.7rem;padding:.65rem 1.2rem;border-bottom:1px solid var(--border);}
+.sc-item:last-child{border-bottom:none;}
+.scdot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.sc-done{background:var(--green);}
+.sc-next{background:var(--gold);}
+.sc-wait{background:var(--border2);}
+.sc-name{font-size:.73rem;font-weight:600;color:var(--text);}
+.sc-ed{font-size:.6rem;color:var(--text3);font-family:var(--mono);}
+.sc-badge{font-size:.56rem;font-weight:700;font-family:var(--mono);letter-spacing:.08em;padding:2px 6px;border-radius:4px;}
+.scb-done{background:var(--green-light);color:var(--green);}
+.scb-next{background:var(--gold-light);color:var(--gold);}
+.scb-wait{background:var(--bg3);color:var(--text3);}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(13,34,68,.45);z-index:500;align-items:center;justify-content:center;backdrop-filter:blur(3px);padding:1rem;}
+.modal-overlay.open{display:flex;}
+.modal{background:#fff;border-radius:12px;width:660px;max-width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 20px 60px rgba(13,34,68,.22);animation:mIn .22s ease;}
+@keyframes mIn{from{opacity:0;transform:scale(.96) translateY(8px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.m-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:1.3rem 1.4rem;border-bottom:1px solid var(--border);background:var(--bg3);}
+.m-close{width:26px;height:26px;border-radius:5px;border:1px solid var(--border);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--text3);transition:all .15s;flex-shrink:0;}
+.m-close:hover{background:var(--red-light);color:var(--red);}
+.m-body{padding:1.3rem 1.4rem;}
+.m-body p{font-size:.78rem;color:var(--text2);line-height:1.8;margin-bottom:.7rem;}
+.m-body h4{font-size:.62rem;font-weight:700;color:var(--navy);letter-spacing:.1em;text-transform:uppercase;font-family:var(--mono);margin:1rem 0 .35rem;padding-bottom:.28rem;border-bottom:1px solid var(--border);}
+
+/* FORM */
+.f-grp{margin-bottom:.9rem;}
+.f-label{font-size:.62rem;font-weight:700;color:var(--navy);letter-spacing:.08em;text-transform:uppercase;font-family:var(--mono);display:block;margin-bottom:.35rem;}
+.f-inp{width:100%;background:var(--bg3);border:1.5px solid var(--border);border-radius:6px;padding:.55rem .8rem;color:var(--text);font-family:var(--font);font-size:.78rem;outline:none;transition:border-color .2s;}
+.f-inp:focus{border-color:var(--navy);background:#fff;}
+.f-ta{min-height:95px;resize:vertical;line-height:1.7;}
+
+/* SHARE PANEL */
+.share-panel{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.9rem 1.1rem;margin:.9rem 0;}
+.sh-label{font-size:.6rem;font-weight:700;color:var(--navy);letter-spacing:.1em;text-transform:uppercase;font-family:var(--mono);margin-bottom:.4rem;}
+.sh-row{display:flex;gap:.5rem;align-items:center;}
+.sh-url{flex:1;background:#fff;border:1px solid var(--border);border-radius:5px;padding:.4rem .7rem;font-family:var(--mono);font-size:.65rem;color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+/* FOOTER */
+footer{background:var(--navy);color:rgba(255,255,255,.45);padding:1.1rem 1.75rem;display:flex;align-items:center;justify-content:space-between;font-size:.62rem;font-family:var(--mono);letter-spacing:.06em;border-top:3px solid var(--gold);}
+footer .fb{color:#fff;font-weight:700;}
+
+@media(max-width:960px){
+  .layout{grid-template-columns:1fr;}
+  .sidebar{display:none;}
+  .stats-row{grid-template-columns:repeat(2,1fr);}
+  .content-grid{grid-template-columns:1fr;}
+  .main{padding:1.1rem;}
+  .impl-grid{grid-template-columns:1fr;}
+  .header-nav{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="scroll-bar"><div class="scroll-progress" id="scrollProg"></div></div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-top">
+    <div class="brand">
+      <svg class="kemhan-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs><radialGradient id="sg" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#2a4a7f"/><stop offset="100%" stop-color="#0d2244"/></radialGradient></defs>
+        <path d="M50 4 L93 20 L93 56 C93 77 72 92 50 98 C28 92 7 77 7 56 L7 20 Z" fill="url(#sg)" stroke="#c8960c" stroke-width="2.5"/>
+        <path d="M50 11 L86 25 L86 56 C86 73 68 86 50 92 C32 86 14 73 14 56 L14 25 Z" fill="none" stroke="#c8960c" stroke-width="1" stroke-opacity=".5"/>
+        <polygon points="50,20 53.8,32.5 67,32.5 56.5,40 60.2,52.5 50,45 39.8,52.5 43.5,40 33,32.5 46.2,32.5" fill="#c8960c"/>
+        <path d="M18 60 C12 53 10 47 13 41 C17 44 21 49 22 55 Z" fill="#c8960c" opacity=".75"/>
+        <path d="M19 67 C11 60 8 52 11 44 C16 48 20 55 22 63 Z" fill="#c8960c" opacity=".5"/>
+        <path d="M82 60 C88 53 90 47 87 41 C83 44 79 49 78 55 Z" fill="#c8960c" opacity=".75"/>
+        <path d="M81 67 C89 60 92 52 89 44 C84 48 80 55 78 63 Z" fill="#c8960c" opacity=".5"/>
+        <rect x="30" y="75" width="40" height="8" rx="2" fill="#c8960c" opacity=".25"/>
+        <text x="50" y="81" text-anchor="middle" font-family="Arial" font-size="5.5" font-weight="bold" fill="#c8960c" letter-spacing="1.5">KEMHAN RI</text>
+      </svg>
+      <div class="brand-div"></div>
+      <div>
+        <div class="brand-main"><em>SIGMA</em></div>
+        <div class="brand-sub">Geopolitics &amp; Military Affairs</div>
+      </div>
+    </div>
+
+    <nav class="header-nav">
+      <div class="nav-link active" onclick="setNav(this)">Dashboard</div>
+      <div class="nav-link" onclick="setNav(this)">Weekly Insight</div>
+      <div class="nav-link" onclick="setNav(this)">Arsip</div>
+      <div class="nav-link" onclick="setNav(this)">Kebijakan</div>
+      <div class="nav-link" onclick="setNav(this)">Panduan</div>
+    </nav>
+
+    <div class="header-right">
+      <div class="mode-pill viewer" id="modePill"><div class="mdot"></div><span id="modeLabel">VIEWER</span></div>
+      <div class="dt-display" id="dt"></div>
+    </div>
+  </div>
+
+  <div class="ribbon">
+    <div class="ribbon-left">
+      <div class="ribbon-item"><span class="rbadge rb-int">Internal Use Only</span></div>
+      <div class="ribbon-item">Direktorat: <strong>Ditjakstrahan · Ditjen Strahan · Kemhan RI</strong></div>
+      <div class="ribbon-item">Edisi Aktif: <strong>Feb 2026 — #001</strong></div>
+      <div class="ribbon-item"><span class="rbadge rb-live">● Live</span></div>
+    </div>
+    <div class="switch-btn" id="swBtn" onclick="toggleMode()">🔐 Login sebagai Editor</div>
+  </div>
+</header>
+
+<!-- VIEWER NOTICE -->
+<div class="viewer-notice show" id="vNotice">
+  👁 Kamu sedang melihat SIGMA dalam mode <strong>Viewer (Read-Only)</strong>. Untuk mengedit konten, login sebagai editor melalui tombol di pojok kanan atas.
+  &nbsp;|&nbsp; <strong style="color:var(--navy);cursor:pointer;" onclick="openModal('share')">🔗 Dapatkan link viewer untuk dibagikan</strong>
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sb-label">Utama</div>
+    <div class="sb-item active" onclick="setActive(this)"><div class="sb-icon si-n">◈</div>Dashboard</div>
+    <div class="sb-item" onclick="setActive(this)"><div class="sb-icon si-n">📄</div>Weekly Insight<span class="sb-count">1</span></div>
+    <div class="sb-item" onclick="setActive(this)"><div class="sb-icon si-r">🌏</div>Regional Monitor<span class="sb-count">6</span></div>
+    <div class="sb-item" onclick="setActive(this)"><div class="sb-icon si-g">📌</div>Implikasi Kebijakan<span class="sb-count">4</span></div>
+
+    <div class="sb-label" style="margin-top:.5rem;">Arsip & Data</div>
+    <div class="sb-item" onclick="setActive(this)"><div class="sb-icon si-n">🗂</div>Semua Edisi</div>
+    <div class="sb-item" onclick="setActive(this)"><div class="sb-icon si-gr">🔖</div>Tema & Kategori</div>
+
+    <div class="sb-label" style="margin-top:.5rem;">Pengelolaan</div>
+    <div class="sb-item" onclick="setActive(this)"><div class="sb-icon si-g">📅</div>Jadwal Penyusun</div>
+    <div class="sb-item" onclick="setActive(this)"><div class="sb-icon si-n">📋</div>SOP SIGMA</div>
+    <div class="sb-item" id="sbShare" style="display:none;" onclick="openModal('share')"><div class="sb-icon si-g">🔗</div>Bagikan Akses</div>
+
+    <div class="sb-footer">
+      <div class="user-card">
+        <div class="avatar" id="sbAvatar" style="background:var(--text3);font-size:.55rem;">?</div>
+        <div><div class="u-name" id="sbName">Mode Viewer</div><div class="u-role" id="sbRole">READ ONLY</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- PAGE HEADER -->
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;animation:fadeUp .4s ease;">
+      <div>
+        <div class="pg-bc">Kemhan RI › Ditjakstrahan › <span>SIGMA</span></div>
+        <div class="pg-title">Strategic <em>Insight</em> Dashboard</div>
+        <div class="pg-desc">Instrumen penguatan analisis kebijakan berbasis informasi strategis — Direktorat Kebijakan Strategis Pertahanan</div>
+      </div>
+      <div class="ph-actions">
+        <button class="btn btn-outline btn-sm" onclick="openModal('share')">🔗 Bagikan</button>
+        <button class="btn btn-primary btn-sm" id="composeBtn" style="display:none;" onclick="openModal('compose')">+ Susun Insight</button>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="s-icon" style="background:#edf3ff;">📑</div>
+        <div><div class="s-label">Total Edisi</div><div class="s-value" style="color:var(--navy);">01</div><div class="s-note">Feb–Apr 2026</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="s-icon" style="background:var(--gold-light);">🔍</div>
+        <div><div class="s-label">Isu Dipantau</div><div class="s-value" style="color:var(--gold);">05</div><div class="s-note"><span class="up">↑</span> Dinamika tinggi</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="s-icon" style="background:var(--red-light);">⚠️</div>
+        <div><div class="s-label">Kawasan Kritis</div><div class="s-value" style="color:var(--red);">03</div><div class="s-note">LCS · Taiwan · Eropa Timur</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="s-icon" style="background:var(--blue-light);">👥</div>
+        <div><div class="s-label">Analis Bergilir</div><div class="s-value" style="color:var(--blue);">01</div><div class="s-note"><span class="ok">✓</span> Rotasi aktif</div></div>
+      </div>
+    </div>
+
+    <!-- CONTENT GRID -->
+    <div class="content-grid">
+
+      <!-- LEFT -->
+      <div style="display:flex;flex-direction:column;gap:1.3rem;">
+
+        <!-- Weekly Insight Card -->
+        <div class="card" style="animation-delay:.1s;">
+          <div class="ed-banner">
+            <div class="ed-num">#001</div>
+            <div style="flex:1;">
+              <div class="ed-tag">Weekly Insight · Edisi Perdana</div>
+              <div class="ed-title">Dinamika LCS, AUKUS, dan Tren Belanja Militer Global</div>
+              <div class="ed-meta">25 FEBRUARI 2026 · Sukma Jenny Emadina Putri, S.IP. · Analis Kebijakan Ahli Pertama</div>
+            </div>
+            <div class="ed-actions">
+              <button class="btn btn-gold btn-sm" onclick="openModal('fullInsight')">Baca Lengkap</button>
+              <button class="btn btn-sm" style="background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2);" onclick="alert('Mengunduh PDF...')">↓ Unduh PDF</button>
+            </div>
+          </div>
+
+          <div class="ed-toolbar" id="edToolbar">
+            <span class="ed-tb-label">✏️ MODE EDITOR AKTIF</span>
+            <button class="btn btn-sm btn-gold" onclick="openModal('compose')">+ Tambah Isu</button>
+            <button class="btn btn-sm btn-outline" onclick="alert('Edit edisi ini...')">✏ Edit</button>
+            <button class="btn btn-sm btn-outline" onclick="alert('Kelola status...')">⚙ Status</button>
+          </div>
+
+          <div class="tabs-row">
+            <div class="tab active" onclick="setTab(this)">Strategic Highlights</div>
+            <div class="tab" onclick="setTab(this)">Regional Update</div>
+            <div class="tab" onclick="setTab(this)">Military Watch</div>
+          </div>
+
+          <div class="hl-item" onclick="openModal('isu1')">
+            <div class="hl-num">01.</div>
+            <div class="hl-body">
+              <div class="hl-meta"><div class="rpip" style="background:var(--red);"></div><div class="hl-region">Indo-Pasifik · Laut Cina Selatan</div></div>
+              <div class="hl-title">Eskalasi Klaim Wilayah RRT di Natuna dan Zona EEZ Indonesia</div>
+              <div class="hl-desc">China Coast Guard terus meningkatkan patroli di ZEE Indonesia, disertai klaim tumpang tindih berdasarkan Nine-Dash Line yang telah dibatalkan Permanent Court of Arbitration (2016).</div>
+              <div class="hl-impl"><strong>// IMPLIKASI KEBIJAKAN INDONESIA</strong>Penguatan postur pertahanan maritim dan diplomasi pertahanan bilateral diperlukan untuk mengamankan kedaulatan perairan Natuna.</div>
+            </div>
+            <div class="tbadge tb-h">HIGH</div>
+          </div>
+
+          <div class="hl-item" onclick="openModal('isu2')">
+            <div class="hl-num">02.</div>
+            <div class="hl-body">
+              <div class="hl-meta"><div class="rpip" style="background:var(--orange);"></div><div class="hl-region">Global · Eropa Timur</div></div>
+              <div class="hl-title">Dinamika Konflik Rusia–Ukraina dan Tren Belanja Militer Global</div>
+              <div class="hl-desc">Konflik memasuki tahun ketiga dengan stagnasi garis depan. Belanja militer global mencapai USD 2,24 triliun (SIPRI, 2023), mendorong modernisasi alutsista masif di berbagai kawasan.</div>
+              <div class="hl-impl"><strong>// IMPLIKASI KEBIJAKAN INDONESIA</strong>Peningkatan harga alutsista global berdampak pada perencanaan Minimum Essential Force (MEF) jangka menengah Indonesia.</div>
+            </div>
+            <div class="tbadge tb-m">MEDIUM</div>
+          </div>
+
+          <div class="hl-item" onclick="openModal('isu3')">
+            <div class="hl-num">03.</div>
+            <div class="hl-body">
+              <div class="hl-meta"><div class="rpip" style="background:var(--blue);"></div><div class="hl-region">Indo-Pasifik · Strategis</div></div>
+              <div class="hl-title">Penguatan AUKUS dan QUAD: Implikasi Arsitektur Keamanan Kawasan</div>
+              <div class="hl-desc">AUKUS memperluas kerja sama ke teknologi pertahanan (AI, quantum, hypersonic). QUAD mempererat mekanisme berbagi intelijen kawasan, menandai pergeseran signifikan arsitektur keamanan Indo-Pasifik.</div>
+              <div class="hl-impl"><strong>// IMPLIKASI KEBIJAKAN INDONESIA</strong>Indonesia perlu mempertegas posisi strategis dan prinsip ASEAN centrality di tengah polarisasi blok keamanan kawasan yang semakin tajam.</div>
+            </div>
+            <div class="tbadge tb-w">WATCH</div>
+          </div>
+
+          <div class="hl-item" onclick="openModal('isu4')">
+            <div class="hl-num">04.</div>
+            <div class="hl-body">
+              <div class="hl-meta"><div class="rpip" style="background:var(--orange);"></div><div class="hl-region">Asia Timur · Taiwan Strait</div></div>
+              <div class="hl-title">Ketegangan Selat Taiwan dan Modernisasi Militer PLA</div>
+              <div class="hl-desc">PLA terus meningkatkan latihan amfibi dan operasi udara lintas median line. Taiwan mempercepat akuisisi sistem persenjataan asimetris dari Amerika Serikat.</div>
+              <div class="hl-impl"><strong>// IMPLIKASI KEBIJAKAN INDONESIA</strong>Eskalasi di Selat Taiwan berpotensi mengganggu jalur perdagangan dan rantai pasokan strategis melewati perairan Indonesia.</div>
+            </div>
+            <div class="tbadge tb-m">MEDIUM</div>
+          </div>
+
+          <div class="hl-item" onclick="openModal('isu5')">
+            <div class="hl-num">05.</div>
+            <div class="hl-body">
+              <div class="hl-meta"><div class="rpip" style="background:var(--green);"></div><div class="hl-region">ASEAN · Regional</div></div>
+              <div class="hl-title">Perkembangan Konflik Internal Myanmar dan Stabilitas ASEAN</div>
+              <div class="hl-desc">Konflik junta vs kelompok perlawanan bersenjata semakin meluas. Mekanisme konsensus ASEAN terus menghadapi tekanan dalam merespons krisis secara efektif dan substantif.</div>
+              <div class="hl-impl"><strong>// IMPLIKASI KEBIJAKAN INDONESIA</strong>Indonesia perlu mempertahankan relevansi diplomasi Five-Point Consensus dalam menghadapi stagnasi resolusi konflik Myanmar.</div>
+            </div>
+            <div class="tbadge tb-s">STABLE</div>
+          </div>
+        </div>
+
+        <!-- Implikasi Kebijakan -->
+        <div class="card" style="animation-delay:.2s;">
+          <div class="card-hd">
+            <div class="card-ttl"><div class="c-ico">📌</div>Implikasi Kebijakan Pertahanan Indonesia</div>
+            <div class="card-act">Detail lengkap →</div>
+          </div>
+          <div class="impl-grid">
+            <div class="impl-card def"><div class="i-label">⚔ Pertahanan Militer</div><div class="i-text">Penguatan postur pertahanan maritim di Natuna dan peningkatan kapasitas patroli TNI AL sebagai respons atas eskalasi klaim RRT di ZEE Indonesia.</div></div>
+            <div class="impl-card dip"><div class="i-label">🤝 Diplomasi Pertahanan</div><div class="i-text">Pendalaman engagement bilateral dengan mitra strategis untuk memperkuat posisi Indonesia merespons dinamika AUKUS dan arsitektur keamanan baru.</div></div>
+            <div class="impl-card non"><div class="i-label">🛡 Pertahanan Nirmiliter</div><div class="i-text">Identifikasi kerentanan rantai pasokan strategis (energi, pangan, teknologi) terhadap skenario eskalasi konflik di kawasan Indo-Pasifik.</div></div>
+            <div class="impl-card str"><div class="i-label">📐 Kebijakan Strategis</div><div class="i-text">Tinjauan relevansi doktrin pertahanan dan postur MEF Indonesia menghadapi tren modernisasi militer kawasan yang berlangsung masif.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="right-col">
+
+        <div class="card" style="animation-delay:.15s;">
+          <div class="card-hd"><div class="card-ttl"><div class="c-ico">🌏</div>Regional Monitor</div><div class="card-act">Peta →</div></div>
+          <div class="rg-item"><div class="rg-flag">🌊</div><div style="flex:1;"><div class="rg-name">Laut Cina Selatan</div><div class="rg-sub">Klaim tumpang tindih · Patroli meningkat</div></div><div class="rdot rd-h"></div></div>
+          <div class="rg-item"><div class="rg-flag">🇹🇼</div><div style="flex:1;"><div class="rg-name">Selat Taiwan</div><div class="rg-sub">Latihan PLA · Ketegangan berlanjut</div></div><div class="rdot rd-m"></div></div>
+          <div class="rg-item"><div class="rg-flag">🇺🇦</div><div style="flex:1;"><div class="rg-name">Eropa Timur</div><div class="rg-sub">Konflik aktif · Stagnasi garis depan</div></div><div class="rdot rd-h"></div></div>
+          <div class="rg-item"><div class="rg-flag">🇲🇲</div><div style="flex:1;"><div class="rg-name">Myanmar</div><div class="rg-sub">Konflik internal meluas · ASEAN terdampak</div></div><div class="rdot rd-m"></div></div>
+          <div class="rg-item"><div class="rg-flag">🌏</div><div style="flex:1;"><div class="rg-name">Semenanjung Korea</div><div class="rg-sub">Aktivitas peluncuran minimal</div></div><div class="rdot rd-w"></div></div>
+          <div class="rg-item"><div class="rg-flag">🌍</div><div style="flex:1;"><div class="rg-name">Timur Tengah</div><div class="rg-sub">Konflik Gaza berlanjut · Ketegangan regional</div></div><div class="rdot rd-h"></div></div>
+          <div class="legend-row">
+            <span><span class="lp" style="background:var(--red);"></span>Tinggi</span>
+            <span><span class="lp" style="background:var(--orange);"></span>Sedang</span>
+            <span><span class="lp" style="background:var(--blue);"></span>Pantau</span>
+            <span><span class="lp" style="background:var(--green);"></span>Stabil</span>
+          </div>
+        </div>
+
+        <div class="card" style="animation-delay:.2s;">
+          <div class="card-hd"><div class="card-ttl"><div class="c-ico">🗂</div>Arsip Edisi</div><div class="card-act">Semua →</div></div>
+          <div class="arc-item" onclick="openModal('fullInsight')">
+            <div class="arc-num">#001</div>
+            <div style="flex:1;"><div class="arc-ttl">Dinamika LCS, AUKUS &amp; Tren Belanja Militer Global</div><div class="arc-meta">25 FEB 2026 · Sukma Jenny</div></div>
+            <div class="arc-arr">→</div>
+          </div>
+          <div class="arc-item" style="opacity:.4;cursor:default;">
+            <div class="arc-num" style="background:var(--bg3);color:var(--text3);">#002</div>
+            <div style="flex:1;"><div class="arc-ttl" style="color:var(--text3);">Dalam penyusunan — Maret 2026</div><div class="arc-meta">TARGET: MAR 2026</div></div>
+          </div>
+          <div class="arc-item" style="opacity:.25;cursor:default;">
+            <div class="arc-num" style="background:var(--bg3);color:var(--text3);">#003</div>
+            <div style="flex:1;"><div class="arc-ttl" style="color:var(--text3);">Dalam antrian — April 2026</div><div class="arc-meta">TARGET: APR 2026</div></div>
+          </div>
+        </div>
+
+        <div class="card" style="animation-delay:.25s;">
+          <div class="card-hd">
+            <div class="card-ttl"><div class="c-ico">📅</div>Jadwal Penyusun</div>
+            <div class="card-act" id="editSchedBtn" style="display:none;" onclick="alert('Kelola jadwal rotasi...')">✏ Edit</div>
+          </div>
+          <div class="sc-item"><div class="scdot sc-done"></div><div style="flex:1;"><div class="sc-name">Sukma Jenny Emadina Putri, S.IP.</div><div class="sc-ed">EDISI #001 · FEB 2026</div></div><div class="sc-badge scb-done">✓ Selesai</div></div>
+          <div class="sc-item"><div class="scdot sc-next"></div><div style="flex:1;"><div class="sc-name">Analis Berikutnya</div><div class="sc-ed">EDISI #002 · MAR 2026</div></div><div class="sc-badge scb-next">Giliran</div></div>
+          <div class="sc-item"><div class="scdot sc-wait"></div><div style="flex:1;"><div class="sc-name">Analis Berikutnya</div><div class="sc-ed">EDISI #003 · APR 2026</div></div><div class="sc-badge scb-wait">Menunggu</div></div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div><span class="fb">SIGMA</span> — Strategic Insight on Geopolitics and Military Affairs</div>
+  <div>Ditjakstrahan · Ditjen Strahan · Kementerian Pertahanan RI · 2026</div>
+</footer>
+
+<!-- MODALS -->
+
+<!-- Full Insight -->
+<div class="modal-overlay" id="modal-fullInsight">
+  <div class="modal">
+    <div class="m-hd">
+      <div>
+        <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem;">
+          <span style="background:#edf3ff;color:var(--navy);font-family:var(--mono);font-size:.58rem;font-weight:700;padding:2px 7px;border-radius:4px;letter-spacing:.1em;">EDISI #001</span>
+          <span style="font-size:.62rem;color:var(--text3);font-family:var(--mono);">25 Februari 2026</span>
+          <span class="tbadge tb-h">3 Isu Kritis</span>
+        </div>
+        <div style="font-size:.95rem;font-weight:700;color:var(--navy);line-height:1.4;">Dinamika LCS, AUKUS, dan Tren Belanja Militer Global</div>
+        <div style="font-size:.62rem;color:var(--text3);margin-top:.25rem;">Sukma Jenny Emadina Putri, S.IP. · Analis Kebijakan Ahli Pertama · Ditjakstrahan</div>
+      </div>
+      <div class="m-close" onclick="closeModal('fullInsight')">✕</div>
+    </div>
+    <div class="m-body">
+      <h4>Executive Summary</h4>
+      <p>Edisi perdana SIGMA merangkum lima isu strategis pertahanan global dan regional pada Februari 2026. Fokus utama mencakup eskalasi di Laut Cina Selatan, konflik Rusia–Ukraina, penguatan AUKUS dan QUAD, ketegangan Selat Taiwan, serta krisis Myanmar.</p>
+      <h4>Isu #1 — Indo-Pasifik · HIGH</h4>
+      <p><strong>Eskalasi LCS:</strong> China Coast Guard memperketat patroli di ZEE Indonesia. Klaim Nine-Dash Line terus menjadi sumber ketegangan. Respons diplomatik tegas dan penguatan postur TNI AL diperlukan sebagai deterrence.</p>
+      <h4>Isu #2 — Eropa Timur · MEDIUM</h4>
+      <p><strong>Rusia–Ukraina:</strong> Konflik memasuki tahun ketiga dengan stagnasi garis depan. Dampak signifikan pada harga alutsista global memengaruhi perencanaan MEF Indonesia jangka menengah.</p>
+      <h4>Isu #3 — Strategis · WATCH</h4>
+      <p><strong>AUKUS & QUAD:</strong> Kerja sama teknologi pertahanan semakin dalam. Indonesia perlu mempertegas posisi ASEAN centrality di tengah polarisasi blok keamanan kawasan.</p>
+      <h4>Isu #4 — Asia Timur · MEDIUM</h4>
+      <p><strong>Selat Taiwan:</strong> Latihan amfibi PLA meningkat intensitas. Risiko terhadap jalur perdagangan maritim Indonesia perlu dimitigasi secara proaktif.</p>
+      <h4>Isu #5 — ASEAN · STABLE</h4>
+      <p><strong>Myanmar:</strong> Konflik internal terus meluas. Five-Point Consensus ASEAN menghadapi uji relevansi; Indonesia perlu memimpin dorongan resolusi diplomatik yang lebih substantif.</p>
+      <h4>Rekomendasi Kebijakan</h4>
+      <p>Ditjakstrahan merekomendasikan: (1) penguatan postur pertahanan maritim Natuna; (2) percepatan kajian posisi strategis Indonesia terhadap arsitektur keamanan baru; (3) identifikasi kerentanan rantai pasokan strategis nasional terhadap skenario eskalasi regional.</p>
+      <div style="display:flex;gap:.65rem;margin-top:1rem;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="alert('Mengunduh PDF...')">↓ Unduh PDF</button>
+        <button class="btn btn-outline" onclick="closeModal('fullInsight')">Tutup</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Compose -->
+<div class="modal-overlay" id="modal-compose">
+  <div class="modal">
+    <div class="m-hd">
+      <div><div style="font-size:.58rem;font-family:var(--mono);color:var(--text3);margin-bottom:.3rem;letter-spacing:.1em;">MODE EDITOR</div><div style="font-size:.97rem;font-weight:700;color:var(--navy);">Susun Edisi Baru SIGMA</div></div>
+      <div class="m-close" onclick="closeModal('compose')">✕</div>
+    </div>
+    <div class="m-body">
+      <div class="f-grp"><label class="f-label">Nomor & Judul Edisi</label><input class="f-inp" placeholder="Contoh: SIGMA Weekly Insight #002 — Maret 2026"></div>
+      <div class="f-grp"><label class="f-label">Analis Penyusun</label><input class="f-inp" value="Sukma Jenny Emadina Putri, S.IP."></div>
+      <div class="f-grp"><label class="f-label">Isu Strategis Utama (maks. 5)</label><textarea class="f-inp f-ta" placeholder="1. [Kawasan] Judul Isu&#10;Ringkasan: ...&#10;Implikasi: ...&#10;&#10;2. [Kawasan] Judul Isu&#10;..."></textarea></div>
+      <div class="f-grp"><label class="f-label">Tingkat Urgensi</label><select class="f-inp"><option>HIGH — Isu kritis memerlukan perhatian segera</option><option>MEDIUM — Isu penting dipantau berkala</option><option>WATCH — Perkembangan perlu diikuti</option><option>STABLE — Kondisi terkendali</option></select></div>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="closeModal('compose');alert('Draft berhasil disimpan!')">Simpan Draft</button>
+        <button class="btn btn-gold" onclick="closeModal('compose');alert('Edisi dipublikasikan!')">Publikasikan</button>
+        <button class="btn btn-outline" onclick="closeModal('compose')">Batal</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Share -->
+<div class="modal-overlay" id="modal-share">
+  <div class="modal">
+    <div class="m-hd">
+      <div><div style="font-size:.58rem;font-family:var(--mono);color:var(--text3);margin-bottom:.3rem;letter-spacing:.1em;">BAGIKAN AKSES</div><div style="font-size:.97rem;font-weight:700;color:var(--navy);">Link Akses SIGMA</div><div style="font-size:.7rem;color:var(--text3);margin-top:.2rem;">Bagikan akses sesuai peran kepada tim dan pimpinan</div></div>
+      <div class="m-close" onclick="closeModal('share')">✕</div>
+    </div>
+    <div class="m-body">
+      <div class="share-panel">
+        <div class="sh-label">🔗 Link Viewer — Untuk Pimpinan & Tim (Read-Only)</div>
+        <div class="sh-row">
+          <div class="sh-url">sigma-ditjakstrahan.kemhan.go.id?mode=viewer</div>
+          <button class="btn btn-outline btn-sm" onclick="copyLink('viewer')">Salin</button>
+        </div>
+        <div style="font-size:.63rem;color:var(--text3);margin-top:.4rem;">Siapapun dengan link ini dapat melihat dashboard tanpa bisa mengedit konten.</div>
+      </div>
+      <div class="share-panel" style="border-color:rgba(200,150,12,.3);background:var(--gold-light);">
+        <div class="sh-label" style="color:var(--gold);">🔐 Link Editor — Khusus Penyusun (Rahasia)</div>
+        <div class="sh-row">
+          <div class="sh-url" style="border-color:var(--gold-border);">sigma-ditjakstrahan.kemhan.go.id?mode=editor&key=●●●●●●●●</div>
+          <button class="btn btn-gold btn-sm" onclick="copyLink('editor')">Salin</button>
+        </div>
+        <div style="font-size:.63rem;color:#7a5a00;margin-top:.4rem;">⚠ Link editor memberikan akses penuh untuk menyusun dan mengedit. Jangan disebarkan ke umum.</div>
+      </div>
+      <div class="f-grp" style="margin-top:.9rem;"><label class="f-label">Undang via Email</label><div style="display:flex;gap:.5rem;"><input class="f-inp" placeholder="email@kemhan.go.id" style="flex:1;"><select class="f-inp" style="width:120px;"><option>Viewer</option><option>Editor</option></select><button class="btn btn-primary btn-sm" onclick="alert('Undangan terkirim!')">Kirim</button></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Login -->
+<div class="modal-overlay" id="modal-login">
+  <div class="modal" style="max-width:400px;">
+    <div class="m-hd">
+      <div><div style="font-size:.58rem;font-family:var(--mono);color:var(--text3);margin-bottom:.3rem;letter-spacing:.1em;">AUTENTIKASI EDITOR</div><div style="font-size:.97rem;font-weight:700;color:var(--navy);">Login sebagai Editor</div></div>
+      <div class="m-close" onclick="closeModal('login')">✕</div>
+    </div>
+    <div class="m-body">
+      <div class="f-grp"><label class="f-label">NIP / Email Instansi</label><input class="f-inp" id="lNip" placeholder="NIP atau email@kemhan.go.id"></div>
+      <div class="f-grp"><label class="f-label">Kode Akses Editor</label><input class="f-inp" type="password" id="lPass" placeholder="••••••••"></div>
+      <div style="font-size:.68rem;color:var(--text3);margin-bottom:.9rem;background:var(--bg3);padding:.6rem .8rem;border-radius:6px;">Demo — NIP: <code style="background:#fff;padding:1px 5px;border-radius:3px;border:1px solid var(--border);">200206052025062011</code> &nbsp; Kode: <code style="background:#fff;padding:1px 5px;border-radius:3px;border:1px solid var(--border);">SIGMA2026</code></div>
+      <div style="display:flex;gap:.6rem;">
+        <button class="btn btn-primary" style="flex:1;" onclick="doLogin()">Masuk sebagai Editor</button>
+        <button class="btn btn-outline" onclick="closeModal('login')">Batal</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Isu 1 detail -->
+<div class="modal-overlay" id="modal-isu1">
+  <div class="modal">
+    <div class="m-hd">
+      <div><div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem;"><span class="tbadge tb-h">HIGH THREAT</span><span style="font-size:.6rem;color:var(--text3);font-family:var(--mono);">INDO-PASIFIK · LCS</span></div><div style="font-size:.93rem;font-weight:700;color:var(--navy);line-height:1.4;">Eskalasi Klaim Wilayah RRT di Natuna dan Zona EEZ Indonesia</div></div>
+      <div class="m-close" onclick="closeModal('isu1')">✕</div>
+    </div>
+    <div class="m-body">
+      <h4>Konteks Strategis</h4>
+      <p>China Coast Guard secara konsisten meningkatkan frekuensi patroli di perairan Kepulauan Natuna yang secara hukum internasional (UNCLOS 1982) merupakan ZEE Indonesia. Beijing mengklaim wilayah ini berdasarkan Nine-Dash Line yang telah dibatalkan Permanent Court of Arbitration pada 2016.</p>
+      <h4>Perkembangan Terkini</h4>
+      <p>Insiden pengusiran kapal nelayan Indonesia oleh China Coast Guard meningkat signifikan di awal 2026. Kapal survei RRT terdeteksi beroperasi di area yang dipersengketakan. TNI AL merespons dengan meningkatkan frekuensi patroli aset KRI di perairan Natuna Utara.</p>
+      <h4>Implikasi Kebijakan bagi Indonesia</h4>
+      <p>Penguatan postur pertahanan maritim menjadi prioritas mendesak: (1) percepatan akuisisi alutsista laut; (2) peningkatan frekuensi latihan bersama dengan mitra strategis; (3) penguatan jalur diplomasi pertahanan bilateral.</p>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('isu1')" style="margin-top:.5rem;">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- Dummy modals for isu 2-5 -->
+<div class="modal-overlay" id="modal-isu2"><div class="modal"><div class="m-hd"><div><span class="tbadge tb-m">MEDIUM</span><div style="font-size:.93rem;font-weight:700;color:var(--navy);margin-top:.4rem;line-height:1.4;">Dinamika Konflik Rusia–Ukraina dan Tren Belanja Militer Global</div></div><div class="m-close" onclick="closeModal('isu2')">✕</div></div><div class="m-body"><p>Konflik Rusia–Ukraina memasuki tahun ketiga dengan stagnasi garis depan. Belanja militer global menyentuh USD 2,24 triliun pada 2023 (SIPRI), mendorong modernisasi alutsista masif. Dampak langsung terhadap Indonesia adalah kenaikan harga alutsista global yang memengaruhi perencanaan MEF jangka menengah.</p><button class="btn btn-outline btn-sm" onclick="closeModal('isu2')" style="margin-top:.5rem;">Tutup</button></div></div></div>
+
+<div class="modal-overlay" id="modal-isu3"><div class="modal"><div class="m-hd"><div><span class="tbadge tb-w">WATCH</span><div style="font-size:.93rem;font-weight:700;color:var(--navy);margin-top:.4rem;line-height:1.4;">Penguatan AUKUS dan QUAD: Implikasi Arsitektur Keamanan Kawasan</div></div><div class="m-close" onclick="closeModal('isu3')">✕</div></div><div class="m-body"><p>AUKUS memperluas kerja sama ke Pilar II (AI, quantum, hypersonic). QUAD mempererat mekanisme berbagi intelijen. Indonesia perlu mempertegas posisi ASEAN centrality dan menghindari tekanan untuk memilih blok, sembari tetap menjalin engagement dengan semua pihak.</p><button class="btn btn-outline btn-sm" onclick="closeModal('isu3')" style="margin-top:.5rem;">Tutup</button></div></div></div>
+
+<div class="modal-overlay" id="modal-isu4"><div class="modal"><div class="m-hd"><div><span class="tbadge tb-m">MEDIUM</span><div style="font-size:.93rem;font-weight:700;color:var(--navy);margin-top:.4rem;line-height:1.4;">Ketegangan Selat Taiwan dan Modernisasi Militer PLA</div></div><div class="m-close" onclick="closeModal('isu4')">✕</div></div><div class="m-body"><p>PLA meningkatkan latihan amfibi dan operasi udara lintas median line secara signifikan. Eskalasi di Selat Taiwan berisiko mengganggu jalur perdagangan maritim yang melewati perairan Indonesia, khususnya Selat Malaka dan Laut Jawa.</p><button class="btn btn-outline btn-sm" onclick="closeModal('isu4')" style="margin-top:.5rem;">Tutup</button></div></div></div>
+
+<div class="modal-overlay" id="modal-isu5"><div class="modal"><div class="m-hd"><div><span class="tbadge tb-s">STABLE</span><div style="font-size:.93rem;font-weight:700;color:var(--navy);margin-top:.4rem;line-height:1.4;">Perkembangan Konflik Internal Myanmar dan Stabilitas ASEAN</div></div><div class="m-close" onclick="closeModal('isu5')">✕</div></div><div class="m-body"><p>Konflik antara junta militer Myanmar dan kelompok perlawanan bersenjata semakin meluas ke perbatasan ASEAN. Five-Point Consensus menghadapi uji relevansi. Indonesia perlu memimpin upaya resolusi diplomatik yang lebih substantif dalam forum ASEAN.</p><button class="btn btn-outline btn-sm" onclick="closeModal('isu5')" style="margin-top:.5rem;">Tutup</button></div></div></div>
+
+<script>
+// DATETIME
+function tick(){
+  const n=new Date();
+  const p=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',hour12:false,weekday:'short',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(n);
+  const g=t=>p.find(x=>x.type===t)?.value||'';
+  document.getElementById('dt').textContent=`${g('weekday').toUpperCase()} ${g('day')}/${g('month')}/${g('year')} ${g('hour')}:${g('minute')}:${g('second')} WIB`;
+}
+tick(); setInterval(tick,1000);
+
+// SCROLL
+window.addEventListener('scroll',()=>{
+  const d=document.documentElement;
+  document.getElementById('scrollProg').style.width=Math.min(d.scrollTop/(d.scrollHeight-d.clientHeight)*100,100)+'%';
+});
+
+// NAV
+function setNav(el){document.querySelectorAll('.nav-link').forEach(n=>n.classList.remove('active'));el.classList.add('active');}
+function setActive(el){document.querySelectorAll('.sb-item').forEach(n=>n.classList.remove('active'));el.classList.add('active');}
+function setTab(el){el.closest('.tabs-row').querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
+
+// MODAL
+function openModal(id){const m=document.getElementById('modal-'+id);if(!m)return;m.classList.add('open');m.onclick=e=>{if(e.target===m)closeModal(id);};}
+function closeModal(id){const m=document.getElementById('modal-'+id);if(m)m.classList.remove('open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-overlay.open').forEach(m=>m.classList.remove('open'));});
+
+// MODE
+let isEditor=false;
+function toggleMode(){isEditor?logoutEditor():openModal('login');}
+
+function doLogin(){
+  const nip=document.getElementById('lNip').value.trim();
+  const pw=document.getElementById('lPass').value.trim();
+  if((nip==='200206052025062011'||nip.toLowerCase().includes('@kemhan'))&&pw==='SIGMA2026'){
+    closeModal('login'); activateEditor();
+  } else {
+    alert('NIP/email atau kode akses salah.\n\nGunakan NIP: 200206052025062011\nKode: SIGMA2026');
+  }
+}
+
+function activateEditor(){
+  isEditor=true;
+  document.getElementById('modePill').className='mode-pill editor';
+  document.getElementById('modeLabel').textContent='EDITOR';
+  document.getElementById('swBtn').textContent='🔓 Keluar Mode Editor';
+  document.getElementById('composeBtn').style.display='';
+  document.getElementById('edToolbar').classList.add('show');
+  document.getElementById('sbShare').style.display='';
+  document.getElementById('vNotice').classList.remove('show');
+  document.getElementById('sbAvatar').textContent='SJ';
+  document.getElementById('sbAvatar').style.background='var(--gold)';
+  document.getElementById('sbName').textContent='Sukma Jenny, S.IP.';
+  document.getElementById('sbRole').textContent='EDITOR · ANALIS KEBIJAKAN';
+  document.getElementById('editSchedBtn').style.display='';
+}
+
+function logoutEditor(){
+  isEditor=false;
+  document.getElementById('modePill').className='mode-pill viewer';
+  document.getElementById('modeLabel').textContent='VIEWER';
+  document.getElementById('swBtn').textContent='🔐 Login sebagai Editor';
+  document.getElementById('composeBtn').style.display='none';
+  document.getElementById('edToolbar').classList.remove('show');
+  document.getElementById('sbShare').style.display='none';
+  document.getElementById('vNotice').classList.add('show');
+  document.getElementById('sbAvatar').textContent='?';
+  document.getElementById('sbAvatar').style.background='var(--text3)';
+  document.getElementById('sbName').textContent='Mode Viewer';
+  document.getElementById('sbRole').textContent='READ ONLY';
+  document.getElementById('editSchedBtn').style.display='none';
+}
+
+function copyLink(t){
+  const url=t==='editor'?'sigma-ditjakstrahan.kemhan.go.id?mode=editor&key=SJ2026SIGMA':'sigma-ditjakstrahan.kemhan.go.id?mode=viewer';
+  navigator.clipboard.writeText(url).then(()=>alert(t==='editor'?'✓ Link Editor disalin. Jangan sebarkan sembarangan!':'✓ Link Viewer disalin! Bisa dibagikan ke pimpinan & tim.')).catch(()=>alert('Link: '+url));
+}
+</script>
+</body>
+</html>
